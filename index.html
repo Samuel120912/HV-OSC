@@ -18,7 +18,7 @@ header{background:linear-gradient(120deg,#12304a,#1769aa);color:#fff;padding:22p
 h1{margin:0 0 6px;font-size:25px}
 header p{margin:0;color:#dceaf7;font-size:14px}
 main{max-width:1250px;margin:20px auto;padding:0 14px 40px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;background:#fff;padding:14px;border:1px solid var(--line);border-radius:12px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #16324b12}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;background:#fff;padding:16px;border:1px solid var(--line);border-radius:12px;margin:20px 0 16px;box-shadow:0 3px 12px #16324b12}
 button,.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:13px}
 .primary{background:var(--blue);color:#fff}.green{background:#12805c;color:#fff}.dark{background:var(--navy);color:#fff}.light{background:#e8eef5;color:#26384b}.danger{background:#fee2e2;color:#991b1b}
 button:hover{filter:brightness(.96)}
@@ -39,10 +39,10 @@ textarea{min-height:70px;resize:vertical}
 .pass select{width:100%;max-width:90px;padding:8px 5px;font-weight:800;text-align:center;border:1px solid #cbd5e1;border-radius:6px;background:#fff;margin:0}
 .pass{min-height:46px;cursor:pointer;justify-content:center;text-align:center}
 .pass.pass-one{background:#d1fae5;border-color:#0f766e;color:#065f46;font-weight:800}.pass.pass-zero{background:#fee2e2;border-color:#dc2626;color:#991b1b;font-weight:800}.pass.pass-na{background:#f1f5f9;border-color:#94a3b8;color:#475569}
-.competence-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;background:#fff;padding:10px;border:1px solid var(--line);border-radius:10px;position:sticky;top:76px;z-index:4;box-shadow:0 3px 10px #16324b10}
-.competence-nav button{background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd;display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:14px}
-.competence-nav button span{background:#1d4ed8;color:white;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
-.competence-nav button small{font-size:10px;color:inherit;opacity:.8}
+.competence-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:stretch;margin:12px 0 18px;background:#fff;padding:12px;border:1px solid var(--line);border-radius:10px;position:sticky;top:12px;z-index:4;box-shadow:0 3px 10px #16324b10}
+.competence-nav button{background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:9px 12px;font-size:13px;flex:0 1 190px;max-width:220px;min-height:40px;text-align:left}
+.competence-nav button span{background:#1d4ed8;color:white;border-radius:50%;width:22px;height:22px;flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+
 .competence-nav button.active{box-shadow:0 0 0 2px #93c5fd}
 .competence-section{scroll-margin-top:155px}
 .competence-nav button:hover{background:#bfdbfe}
@@ -66,7 +66,7 @@ textarea{min-height:70px;resize:vertical}
 .progress-fill{height:100%;background:linear-gradient(90deg,#0f766e,#22c55e);width:0%;transition:width .2s}
 .chart-row{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;margin:10px 0;font-size:12px}
 .chart-row .progress-track{margin:0}
-.chart-row strong{text-align:right}\n@media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}.competence-nav{top:70px}.chart-row{grid-template-columns:100px 1fr 45px}}
+.chart-row strong{text-align:right}\n@media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}.competence-nav{top:8px;gap:7px;padding:9px}.competence-nav button{flex:1 1 135px;max-width:none;padding:8px 10px;font-size:12px;min-height:36px}.competence-nav button span{width:20px;height:20px;flex-basis:20px}.chart-row{grid-template-columns:100px 1fr 45px}}
 .small{font-size:12px;color:var(--muted)}
 .status{margin-left:auto;font-size:12px;color:var(--muted);align-self:center}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
@@ -97,17 +97,6 @@ button.pass-cycle .pass-value{display:block;width:100%;text-align:center;font-si
 <p>Harvester / Forestry Operation • Checklist kompetensi dan improvement operator</p>
 </div></header>
 <main>
-<div class="toolbar">
-<button class="primary" onclick="exportExcel()">⬇ Export Excel</button>
-<button class="green" onclick="saveDraft()">💾 Simpan Draft</button>
-<button class="dark" onclick="loadDraft()">↻ Buka Draft</button>
-<button class="light" onclick="clearPasses()">Reset Semua Pass</button>
-<button class="danger" onclick="clearForm()">Form Baru</button>
-<button class="primary" onclick="sendToSheets()">☁ Kirim ke Spreadsheet</button>
-<button class="light" onclick="retryPendingSync()">↻ Kirim Data Tertunda</button>
-<span class="status" id="status">Data belum diekspor</span>
-</div>
-
 <section class="card">
 <h2>Identitas Observasi</h2>
 <div class="fields">
@@ -141,6 +130,16 @@ button.pass-cycle .pass-value{display:block;width:100%;text-align:center;font-si
 <div id="resultCategoryChart" aria-live="polite"></div>
 </section>
 <section class="card"><h2>Status Sinkronisasi</h2><p class="small" id="syncStatus">Data tersimpan lokal. Konfigurasikan URL Google Apps Script untuk mengirim ke Spreadsheet.</p><p class="small" id="pendingCount">Data antrean: 0</p><p class="small">Pengiriman menggunakan Google Apps Script Web App. URL Web App diatur pada konstanta GOOGLE_SHEETS_WEB_APP_URL di bagian head file.</p></section>
+<div class="toolbar">
+<button class="primary" onclick="exportExcel()">⬇ Export Excel</button>
+<button class="green" onclick="saveDraft()">💾 Simpan Draft</button>
+<button class="dark" onclick="loadDraft()">↻ Buka Draft</button>
+<button class="light" onclick="clearPasses()">Reset Semua Pass</button>
+<button class="danger" onclick="clearForm()">Form Baru</button>
+<button class="primary" onclick="sendToSheets()">☁ Kirim ke Spreadsheet</button>
+<button class="light" onclick="retryPendingSync()">↻ Kirim Data Tertunda</button>
+<span class="status" id="status">Data belum diekspor</span>
+</div>
 <footer>Operator Observation Harvester • PWA offline-ready • Draft tersimpan di perangkat ini</footer>
 </main>
 <script>
@@ -189,7 +188,7 @@ const host = document.getElementById("checklist");
 function renderCompetenceNav(){
   const nav=document.getElementById("competenceNav");
   const names=[...new Set(checklistData.map(d=>d[0]))];
-  nav.innerHTML=names.map((name,i)=>`<button type="button" data-competence="${esc(name)}"><span>${i+1}</span><strong>${esc(name)}</strong><small>${checklistData.filter(d=>d[0]===name).length} item</small></button>`).join("");
+  nav.innerHTML=names.map((name,i)=>`<button type="button" data-competence="${esc(name)}"><span>${i+1}</span><strong>${esc(name)}</strong></button>`).join("");
   nav.querySelectorAll("button[data-competence]").forEach(button=>button.addEventListener("click",()=>goCompetence(button.dataset.competence,button)));
 }
 function idxSafe(value){
